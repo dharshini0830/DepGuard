@@ -112,6 +112,23 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
+## Application Screenshots
+
+### 1. Dashboard
+![DepGuard Dashboard](screenshots/dashboard.png)
+
+### 2. New Dependency Scan
+![New Scan](screenshots/newscan.png)
+
+### 3. Vulnerability Scan Results
+![Scan Results](screenshots/scanresult.png)
+
+### 4. Dependency Graph
+![Dependency Graph](screenshots/graph.png)
+
+### 5. Scan History
+![Scan History](screenshots/scanhistory.png)
+
 ## How It Works
 
 1. Upload a project's `package-lock.json`.
