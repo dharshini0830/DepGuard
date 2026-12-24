@@ -129,6 +129,35 @@ Open `http://localhost:3000` in your browser.
 ### 5. Scan History
 ![Scan History](screenshots/scanhistory.png)
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Developer"] --> B["Next.js Frontend"]
+    B --> C["Upload package-lock.json"]
+    C --> D["Next.js API Routes"]
+
+    D --> E["Dependency Parser"]
+    E --> F["Direct & Transitive Dependencies"]
+
+    F --> G["OSV API"]
+    G --> H["Vulnerability Analysis"]
+
+    H --> I["Severity & CVSS Assessment"]
+    I --> J["Remediation Recommendations"]
+
+    D <--> K["Prisma ORM"]
+    K <--> L[("MySQL Database")]
+
+    J --> M["Security Dashboard"]
+    J --> N["Dependency Graph"]
+    J --> O["Scan History & Comparison"]
+    J --> P["CSV / PDF Reports"]
+    J --> Q["CycloneDX SBOM"]
+``` 
+
+
+
 ## How It Works
 
 1. Upload a project's `package-lock.json`.
