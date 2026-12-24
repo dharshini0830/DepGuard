@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DepGuard – Software Dependency Security Platform
 
-## Getting Started
+## Overview
+DepGuard is a web-based software dependency security platform that scans project dependencies to identify known security vulnerabilities. It helps developers understand dependency risks, explore package relationships, and identify safer package versions.
 
-First, run the development server:
+## Problem Statement
+Modern software applications rely on multiple third-party packages. Vulnerabilities in direct and transitive dependencies can expose applications to security risks. Manually checking every package is time-consuming and difficult.
+
+DepGuard simplifies this process by automating dependency analysis and vulnerability detection.
+
+## Key Features
+- **Dependency Scanning:** Upload a `package-lock.json` file to analyze project dependencies.
+- **Direct and Transitive Analysis:** Identify direct and nested dependencies.
+- **Vulnerability Detection:** Retrieve known security advisories using the OSV API.
+- **Severity Analysis:** Display vulnerability severity, CVSS scores, and risk priorities.
+- **Remediation Guidance:** Show recommended fixed versions.
+- **Dependency Graph:** Visualize package relationships interactively.
+- **Scan History:** Store and review previous scans.
+- **Scan Comparison:** Compare scans to identify dependency and vulnerability changes.
+- **SBOM Generation:** Export a CycloneDX 1.6 Software Bill of Materials.
+- **Security Reports:** Export scan reports in CSV and PDF formats.
+- **Dashboard:** View package statistics and vulnerability summaries.
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Next.js API Routes |
+| Database | MySQL |
+| ORM | Prisma |
+| Vulnerability Database | OSV API |
+| Dependency Visualization | React Flow |
+| SBOM Standard | CycloneDX 1.6 |
+| Reports | CSV, PDF |
+
+## Project Structure
+
+```text
+frontend/
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── compare/
+│   │   ├── dependency-graph/
+│   │   ├── history/
+│   │   ├── upload/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   └── lib/
+├── prisma.config.ts
+├── package.json
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js
+- npm
+- MySQL
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dharshini0830/DepGuard.git
+cd DepGuard
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root directory.
+
+Add your MySQL connection string:
+
+```env
+DATABASE_URL="mysql://USERNAME:PASSWORD@localhost:3306/depguard_db"
+```
+
+Replace `USERNAME` and `PASSWORD` with your MySQL credentials.
+
+Make sure the database `depguard_db` exists before running migrations.
+
+**Security note:** Never upload your `.env` file or database credentials to GitHub.
+
+### 4. Set up the database
+
+Run the Prisma migrations:
+
+```bash
+npx prisma migrate deploy
+npx prisma generate
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Upload a project's `package-lock.json`.
+2. DepGuard extracts package names and versions.
+3. Dependencies are analyzed as direct and transitive packages.
+4. Package information is checked against the OSV vulnerability database.
+5. Vulnerabilities are classified by severity and risk.
+6. Fixed versions and remediation recommendations are displayed.
+7. Scan results are saved for history and comparison.
+8. Users can visualize dependencies and export security reports.
 
-## Learn More
+## Future Enhancements
+- Support for additional package ecosystems.
+- Automated continuous dependency monitoring.
+- CI/CD pipeline integration.
+- Advanced vulnerability prioritization.
+- Automated remediation suggestions.
 
-To learn more about Next.js, take a look at the following resources:
+## Disclaimer
+DepGuard uses publicly available vulnerability information from OSV. A scan with no reported vulnerabilities does not guarantee that a project is completely secure.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+Developed as a software security project focused on dependency analysis and vulnerability detection.
